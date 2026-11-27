@@ -85,13 +85,14 @@ h1,h2,h3{ line-height:1.2; color:var(--ink); }
   border-bottom:1px solid var(--line);
 }
 .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
-.brand{ display:flex; align-items:center; gap:10px; font-weight:700; }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:700; flex-shrink:0; }
 .brand-mark{
   display:grid; place-items:center; width:36px; height:36px; border-radius:2px;
   background:#72b5ff; color:#10243b; font-size:.8rem; letter-spacing:.5px;
 }
-.brand-name{ color:var(--ink); font-size:.98rem; }
+.brand-name{ color:var(--ink); font-size:.98rem; white-space:nowrap; }
 .nav{ display:flex; gap:6px; margin-left:auto; }
+.nav a{ white-space:nowrap; }
 .nav a{
   padding:8px 12px; border-radius:2px; font-size:.9rem; font-weight:500; color:var(--ink-soft);
   transition:color .2s, background .2s;
@@ -99,6 +100,17 @@ h1,h2,h3{ line-height:1.2; color:var(--ink); }
 .nav a:hover{ color:var(--accent); }
 .nav a.active{ color:var(--accent); background:var(--accent-soft); }
 .nav-actions{ display:flex; align-items:center; gap:10px; }
+.language-switch{ display:inline-flex; gap:2px; padding:2px; border:1px solid var(--line); border-radius:2px; }
+.language-switch[hidden]{ display:none; }
+.language-switch button{
+  display:grid; place-items:center; width:34px; height:32px; padding:0; border:0; border-radius:2px;
+  background:transparent; cursor:pointer; opacity:.5; filter:grayscale(.6); transition:opacity .2s, filter .2s, background .2s;
+}
+.language-switch button:hover{ opacity:1; filter:none; }
+.language-switch button[aria-pressed="true"]{ opacity:1; filter:none; background:var(--accent-soft); }
+.language-switch svg{ width:22px; height:15px; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.2); }
+.favicon-credit{ margin-top:10px; font-size:.8rem; color:var(--muted); }
+.favicon-credit a{ text-decoration:underline; }
 .icon-btn{
   display:grid; place-items:center; width:40px; height:40px; border-radius:2px;
   background:transparent; border:1px solid var(--line); color:var(--ink); cursor:pointer;
@@ -125,11 +137,14 @@ h1,h2,h3{ line-height:1.2; color:var(--ink); }
 .section-intro{ margin-top:12px; color:var(--muted); font-size:1.02rem; }
 
 /* ---------- Reveal animation ---------- */
-.reveal{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
-.reveal.visible{ opacity:1; transform:none; }
+/* Content is only hidden when JS is running (the .js class is set in <head>),
+   so the page never stays blank if scripts fail. The hero animates quickly. */
+.js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+.js .reveal.visible{ opacity:1; transform:none; }
+.js .hero .reveal{ transform:translateY(10px); transition-duration:.35s; }
 @media (prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto; }
-  .reveal{ opacity:1; transform:none; transition:none; }
+  .js .reveal, .js .hero .reveal{ opacity:1; transform:none; transition:none; }
   .btn:hover{ transform:none; }
 }
 
@@ -236,7 +251,7 @@ h1,h2,h3{ line-height:1.2; color:var(--ink); }
 }
 .tl-org{ color:var(--ink-soft); font-weight:600; margin:4px 0 14px; }
 .tl-sub{ color:var(--muted); font-weight:400; font-size:.92rem; }
-.tl-list{ display:grid; gap:9px; }
+.tl-list{ display:grid; gap:9px; max-width:88ch; }
 .tl-list li{ position:relative; padding-left:20px; color:var(--ink-soft); font-size:.96rem; }
 .tl-list li::before{
   content:""; position:absolute; left:2px; top:9px; width:6px; height:6px; border-radius:50%; background:var(--accent);
@@ -357,6 +372,18 @@ h1,h2,h3{ line-height:1.2; color:var(--ink); }
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+/* Desktop widths where the full name + 8 nav links don't fit in one row:
+   keep the "MYF" mark only, so nothing wraps. */
+@media (min-width: 1041px) and (max-width: 1439px){
+  .brand-name{ display:none; }
+}
+/* Large desktop (e.g. 1920px+): use more of the screen and larger type. */
+@media (min-width: 1440px){
+  :root{ --maxw:1380px; }
+  html{ font-size:106.25%; }
+  .proj-grid{ grid-template-columns:repeat(4, 1fr); gap:20px; }
+  .hero-phone{ width:min(290px, 100%); }
+}
 @media (max-width: 960px){
   .comp-grid{ grid-template-columns:repeat(2, 1fr); }
   .plat-grid{ grid-template-columns:repeat(2, 1fr); }
@@ -366,7 +393,7 @@ h1,h2,h3{ line-height:1.2; color:var(--ink); }
   .about-grid{ grid-template-columns:1fr; gap:26px; }
   .edu-awards{ grid-template-columns:1fr; gap:44px; }
 }
-@media (max-width: 720px){
+@media (max-width: 1040px){
   .nav{
     position:fixed; inset:64px 0 auto 0; flex-direction:column; gap:0;
     background:var(--bg); border-bottom:1px solid var(--line); padding:10px 16px 18px;
@@ -375,6 +402,8 @@ h1,h2,h3{ line-height:1.2; color:var(--ink); }
   .nav.open{ transform:translateY(0); }
   .nav a{ padding:12px 8px; border-radius:2px; }
   .hamburger{ display:flex; }
+}
+@media (max-width: 720px){
   .brand-name{ display:none; }
   .nav-actions .btn-sm{ display:none; }
   .section{ padding:60px 0; }
