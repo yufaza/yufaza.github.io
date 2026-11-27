@@ -6,6 +6,10 @@ node_modules/
 Thumbs.db
 *.swp
 
+reference/
+tmp/
+cv-variants/
+
 # logs
 npm-debug.log*
 yarn-debug.log*

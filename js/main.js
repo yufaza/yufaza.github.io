@@ -53,6 +53,23 @@
     revealEls.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  /* ---------- Profile phone tilt ---------- */
+  var phone = document.querySelector('.hero-phone');
+  if (phone) {
+    phone.addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'touch') return;
+      var bounds = phone.getBoundingClientRect();
+      var horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+      var vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+      phone.style.setProperty('--phone-tilt-x', (-vertical * 12) + 'deg');
+      phone.style.setProperty('--phone-tilt-y', (horizontal * 16) + 'deg');
+    });
+    phone.addEventListener('pointerleave', function () {
+      phone.style.removeProperty('--phone-tilt-x');
+      phone.style.removeProperty('--phone-tilt-y');
+    });
+  }
+
   /* ---------- Active nav link on scroll ---------- */
   var sections = document.querySelectorAll('main section[id]');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
@@ -68,6 +85,41 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- Projects by business function ---------- */
+  var projectFilters = document.querySelector('.project-filters');
+  if (projectFilters) {
+    var projectCards = document.querySelectorAll('#project-grid .proj-card');
+    var filterButtons = projectFilters.querySelectorAll('button');
+    var projectCount = document.getElementById('project-count');
+    function filterProjects(category) {
+      var visibleCount = 0;
+      projectCards.forEach(function (card) {
+        var matches = category === 'all' || card.getAttribute('data-categories').split(' ').indexOf(category) !== -1;
+        card.hidden = !matches;
+        if (matches) {
+          visibleCount++;
+          card.classList.add('visible');
+        }
+      });
+      filterButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-project-filter') === category));
+      });
+      projectCount.textContent = 'Showing ' + visibleCount + ' of ' + projectCards.length + ' projects';
+    }
+    filterButtons.forEach(function (button) {
+      var category = button.getAttribute('data-project-filter');
+      var count = 0;
+      projectCards.forEach(function (card) {
+        if (category === 'all' || card.getAttribute('data-categories').split(' ').indexOf(category) !== -1) count++;
+      });
+      button.textContent += ' (' + count + ')';
+      button.addEventListener('click', function () { filterProjects(category); });
+    });
+    projectFilters.hidden = false;
+    projectCount.hidden = false;
+    filterProjects('all');
   }
 
   /* ---------- Lightbox for project screenshots ---------- */
