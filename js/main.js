@@ -30,7 +30,7 @@
       hamburger.setAttribute('aria-expanded', String(open));
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
+      if (e.target.closest('a')) {
         nav.classList.remove('open');
         hamburger.setAttribute('aria-expanded', 'false');
       }
@@ -93,7 +93,9 @@
     var projectCards = document.querySelectorAll('#project-grid .proj-card');
     var filterButtons = projectFilters.querySelectorAll('button');
     var projectCount = document.getElementById('project-count');
+    var activeCategory = 'all';
     function filterProjects(category) {
+      activeCategory = category;
       var visibleCount = 0;
       projectCards.forEach(function (card) {
         var matches = category === 'all' || card.getAttribute('data-categories').split(' ').indexOf(category) !== -1;
@@ -106,7 +108,9 @@
       filterButtons.forEach(function (button) {
         button.setAttribute('aria-pressed', String(button.getAttribute('data-project-filter') === category));
       });
-      projectCount.textContent = 'Showing ' + visibleCount + ' of ' + projectCards.length + ' projects';
+      projectCount.textContent = root.lang === 'id'
+        ? 'Menampilkan ' + visibleCount + ' dari ' + projectCards.length + ' proyek'
+        : 'Showing ' + visibleCount + ' of ' + projectCards.length + ' projects';
     }
     filterButtons.forEach(function (button) {
       var category = button.getAttribute('data-project-filter');
@@ -114,11 +118,14 @@
       projectCards.forEach(function (card) {
         if (category === 'all' || card.getAttribute('data-categories').split(' ').indexOf(category) !== -1) count++;
       });
-      button.textContent += ' (' + count + ')';
+      button.append(' (' + count + ')');
       button.addEventListener('click', function () { filterProjects(category); });
     });
     projectFilters.hidden = false;
     projectCount.hidden = false;
+    document.addEventListener('portfolio-language-change', function () {
+      filterProjects(activeCategory);
+    });
     filterProjects('all');
   }
 
