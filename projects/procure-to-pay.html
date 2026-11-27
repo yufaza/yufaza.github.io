@@ -3,82 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Procure-to-Pay — Project overview | M Yusuf Fajar Zaelani</title>
-  <meta name="description" content="A business-facing web interface for SAP-backed procurement, connecting Purchase Request, optional Request for Quotation, Purchase Order, and Goods Receipt information." />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/projects.css" />
-  <!-- Set theme before first paint to avoid a flash of the wrong theme -->
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
+  <title>Procure-to-Pay | Aionomic</title>
+  <link rel="canonical" href="aionomic.html" />
+  <meta http-equiv="refresh" content="0; url=aionomic.html#procure-to-pay" />
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="container nav-inner">
-      <a href="../index.html#top" class="brand" aria-label="Home">
-        <span class="brand-mark">MYF</span>
-        <span class="brand-name">M Yusuf Fajar Zaelani</span>
-      </a>
-
-      <nav class="nav" id="nav" aria-label="Primary">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#competencies">Competencies</a>
-        <a href="../index.html#experience">Experience</a>
-        <a href="../index.html#platforms">Platforms</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#skills">Skills</a>
-        <a href="../index.html#awards">Awards</a>
-        <a href="../index.html#contact">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a class="btn btn-sm btn-primary" href="../assets/cv/M-Yusuf-Fajar-Zaelani-CV.pdf" download>Download CV</a>
-        <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-          <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-        <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-  <main class="project-detail">
-    <section class="project-hero section-alt">
-      <div class="container">
-        <a class="project-back" href="../index.html#projects">&larr; All projects</a>
-        <div class="project-heading"><span class="kicker">Project case study</span></div>
-        <h1>Procure-to-Pay</h1>
-        <p class="project-lead">A business-facing web interface for SAP-backed procurement, connecting Purchase Request, optional Request for Quotation, Purchase Order, and Goods Receipt information.</p>
-      </div>
-    </section>
-    <div class="container project-layout">
-      <aside class="project-outline" aria-label="On this page"><span class="kicker">On this page</span><nav><a href="#overview">Overview</a><a href="#challenge">The challenge</a><a href="#features">Key features</a><a href="#workflow">How it works</a><a href="#contribution">My contribution</a><a href="#technology">Technology & architecture</a><a href="#outcomes">Outcomes & lessons</a></nav><a class="project-contact" href="../index.html#contact">Discuss this project &rarr;</a></aside>
-      <article class="project-story" aria-label="Procure-to-Pay case study">
-        <figure class="project-cover"><img src="../assets/img/project-procure-to-pay.png" alt="Procure-to-Pay web application" width="1200" height="750" /><figcaption>Portfolio illustration · Procure-to-Pay. This visual is not an application screenshot.</figcaption></figure>
-<section id="overview" class="case-section"><span class="kicker">01</span><h2>Make the procurement journey easier to navigate</h2><p>Procure-to-Pay was part of my work at PT Amerta Indah Otsuka. I developed a web interface over SAP-backed procurement information, covering Purchase Request (PR), optional Request for Quotation (RFQ), Purchase Order (PO), and Goods Receipt (GR).</p><p>The product idea was to make enterprise purchasing information easier for business users to work with through a modern web interface, while retaining its connection to the ERP process.</p></section>
-<section id="challenge" class="case-section"><span class="kicker">02</span><h2>Give the business a view across procurement handovers</h2><p>A purchasing need passes through several stages before goods are received. Business users need to understand where the requirement sits and how its request, supplier quotation stage, order, and receipt relate.</p><p>The interface had to express those business stages clearly while integrating the relevant SAP information. The value of the web layer lies in making the workflow understandable and accessible to its intended users.</p></section>
-<section id="features" class="case-section"><span class="kicker">03</span><h2>Project focus</h2><ul class="case-list"><li><strong>A web interface around the procurement flow</strong><p>The application brings PR, optional RFQ, PO, and GR information into a business-facing experience. The procurement flow can continue from PR to PO without an in-system RFQ.</p></li><li><strong>Request for Quotation (RFQ)</strong><p>RFQ is an optional sourcing step before a purchase order. Purchasing can request quotations in the application, handle the process outside the system, or proceed without a new RFQ when an existing vendor contract applies.</p></li><li><strong>SAP-backed integration</strong><p>Relevant procurement data remains connected to SAP rather than being presented as an unrelated standalone process.</p></li><li><strong>Workflow-oriented presentation</strong><p>The experience follows the purchasing journey, helping users relate the current stage to the wider procurement requirement.</p></li></ul></section>
-<section id="workflow" class="case-section"><span class="kicker">04</span><h2>Follow the requirement through its purchasing stages</h2><figure class="system-flow"><figcaption><strong>Make the procurement handovers visible</strong><span>The web interface makes SAP-backed purchasing information easier to work with.</span></figcaption><div class="system-flow-scroll" tabindex="0" role="region" aria-label="Make the procurement handovers visible; scroll horizontally on smaller screens"><svg class="system-flow-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-labelledby="p2p-business-title p2p-business-desc"><title id="p2p-business-title">Make the procurement handovers visible</title><desc id="p2p-business-desc">The web interface makes SAP-backed purchasing information easier to work with. PR &#8594; PO &#8594; GR is the core flow. RFQ is optional: quotations may be handled outside the system, or an existing vendor contract may remove the need for a new RFQ.</desc><defs><marker id="p2p-business-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs><g class="flow-lanes"><rect x="12" y="16" width="876" height="428" rx="16"/></g><g class="flow-edges" marker-end="url(#p2p-business-arrow)"><path d="M274 110 L330 110" class="flow-external-edge"/><path d="M570 110 L626 110" class="flow-external-edge"/><path d="M154 65 L154 34 L746 34 L746 65"/><path d="M746 155 L746 290"/><path d="M626 335 L570 335"/><path d="M330 335 L274 335"/></g><g class="flow-card" transform="translate(34 65)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">PR</text><text class="flow-name" x="16" y="49">Purchase Request</text><text class="flow-detail" x="16" y="72">Define the purchasing requirement</text></g><g class="flow-card" transform="translate(330 65)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">OPTIONAL RFQ</text><text class="flow-name" x="16" y="49">Request for Quotation</text><text class="flow-detail" x="16" y="72">When handled in the application</text></g><g class="flow-card" transform="translate(626 65)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">PO</text><text class="flow-name" x="16" y="49">Purchase Order</text><text class="flow-detail" x="16" y="72">Follow the ordered requirement</text></g><g class="flow-card" transform="translate(626 290)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">GR</text><text class="flow-name" x="16" y="49">Goods Receipt</text><text class="flow-detail" x="16" y="72">Review receipt of the goods</text></g><g class="flow-card" transform="translate(330 290)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">ENTERPRISE RECORD</text><text class="flow-name" x="16" y="49">SAP-backed information</text><text class="flow-detail" x="16" y="72">Keep the process tied to ERP data</text></g><g class="flow-card flow-result" transform="translate(34 290)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">BUSINESS USER</text><text class="flow-name" x="16" y="49">Review the workflow</text><text class="flow-detail" x="16" y="72">See the relevant procurement stage</text></g></svg></div><p class="system-flow-note">PR &#8594; PO &#8594; GR is the core flow. RFQ is optional: quotations may be handled outside the system, or an existing vendor contract may remove the need for a new RFQ.</p></figure><p>The diagram follows the business relationship between the stages. My contribution focused on the web interface and the integration connecting that experience with SAP.</p></section>
-<section id="contribution" class="case-section"><span class="kicker">05</span><h2>My contribution at PT Amerta Indah Otsuka</h2><p>I developed the web-based interface and worked on the application architecture integrating SAP information with the user experience. This meant translating procurement requirements into a practical application flow and connecting the business-facing screens with the relevant enterprise data.</p><p>The work formed part of my wider enterprise application development across finance, procurement, HR, and operations.</p></section>
-<section id="technology" class="case-section"><span class="kicker">06</span><h2>A business-facing layer over enterprise information</h2><p>The architecture can be understood as three responsibilities: the browser presents the workflow, application integration connects the request and response, and SAP supplies the relevant enterprise records.</p><p>This case study describes the business and integration responsibilities from my contribution. It does not reproduce the former company’s internal implementation or deployment details.</p></section>
-<section id="outcomes" class="case-section"><span class="kicker">07</span><h2>Outcomes &amp; lessons</h2><p>The project demonstrates how a web application can make a complex ERP-backed workflow easier to approach without losing the business meaning of its stages.</p><p>The central lesson is to design the interface around the user’s purchasing question: what was requested, where supplier quotations fit, what was ordered, and what was received. Integration is useful when those relationships remain understandable.</p></section>
-      </article>
-    </div>
-    <nav class="container project-pagination" aria-label="More projects"><a href="enterprise-automation-control-center.html"><small>&larr; Previous project</small><strong>Enterprise Automation Control Center</strong></a><a href="e-canteen.html"><small>Next project &rarr;</small><strong>E-Canteen</strong></a></nav>
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> M Yusuf Fajar Zaelani</p>
-      <a href="#top" class="to-top">Back to top ↑</a>
-    </div>
-  </footer>
-  <script src="../js/main.js"></script>
+  <p><a href="aionomic.html#procure-to-pay">View Procure-to-Pay in the Aionomic case study</a></p>
 </body>
 </html>

@@ -17,6 +17,23 @@
       } catch (e) {}
     })();
   </script>
+  <style>
+    .yoppa-demo { margin: 0 0 40px; padding: clamp(12px, 4vw, 36px); border-radius: var(--radius); background: #e9f1ee; }
+    .yoppa-phone { max-width: 390px; margin: auto; overflow: hidden; border: 7px solid #192e2b; border-radius: 32px; background: #f1f6f3; color: #172f2b; box-shadow: 0 16px 30px #173c3024; }
+    .yoppa-chat-header { display: flex; align-items: center; gap: 12px; padding: 15px; background: #fff; border-bottom: 1px solid #d6e3df; }
+    .yoppa-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #175a50; color: #fff; font-weight: 700; }
+    .yoppa-chat-header small { display: block; color: #46635e; }
+    .yoppa-messages { list-style: none; display: grid; gap: 10px; padding: 16px 12px; margin: 0; font-size: .9rem; line-height: 1.5; }
+    .yoppa-message { max-width: 89%; width: fit-content; padding: 10px 12px; background: #fff; border-radius: 4px 14px 14px; }
+    .yoppa-message.is-reply { justify-self: end; background: #175a50; color: #fff; border-radius: 14px 4px 14px 14px; }
+    .yoppa-options { padding: 12px; border-top: 1px solid #d6e3df; background: #fff; }
+    .yoppa-options > p { margin: 0 0 8px; font-size: .8rem; color: #46635e; }
+    .yoppa-options > div { display: flex; flex-wrap: wrap; gap: 6px; }
+    .yoppa-options button { min-height: 44px; padding: 6px 10px; border: 1px solid #51877a; border-radius: 10px; background: #fff; color: #175a50; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+    .yoppa-options button:hover, .yoppa-options button[aria-pressed="true"] { background: #175a50; color: #fff; }
+    .yoppa-options button:focus-visible { outline: 2px solid #175a50; outline-offset: 2px; }
+    .yoppa-demo figcaption { margin-top: 16px; text-align: center; color: #35534d; font-size: .8rem; }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -61,10 +78,36 @@
     <div class="container project-layout">
       <aside class="project-outline" aria-label="On this page"><span class="kicker">On this page</span><nav><a href="#overview">Overview</a><a href="#challenge">The challenge</a><a href="#features">Key features</a><a href="#workflow">How it works</a><a href="#contribution">My contribution</a><a href="#technology">Technology & architecture</a><a href="#outcomes">Outcomes & lessons</a></nav><a class="project-contact" href="../index.html#contact">Discuss this project &rarr;</a></aside>
       <article class="project-story" aria-label="YOPPA — Your Otsuka People Personal case study">
-        <figure class="project-cover"><img src="../assets/img/project-yoppa.svg" alt="Illustrative YOPPA contribution overview" width="960" height="600" /><figcaption>Portfolio illustration · YOPPA — Your Otsuka People Personal. This visual is not an application screenshot.</figcaption></figure>
+        <figure class="project-cover"><img src="../assets/img/project-yoppa.png" alt="Illustrative YOPPA contribution overview" width="1586" height="992" /><figcaption>Portfolio illustration · YOPPA — Your Otsuka People Personal. This visual is not an application screenshot.</figcaption></figure>
 <section id="overview" class="case-section"><span class="kicker">01</span><h2>YOPPA at PT Amerta Indah Otsuka</h2><p>I created YOPPA (Your Otsuka People Personal) as a form-based HR survey application. It supports employee engagement, satisfaction, and feedback at defined points in the employee journey.</p></section>
 <section id="challenge" class="case-section"><span class="kicker">02</span><h2>The business need</h2><p>Feedback at one month in a job answers a different question from feedback after a year. HR needs both milestone-based check-ins and recurring surveys, with enough context to understand when the feedback was collected.</p></section>
-<section id="features" class="case-section"><span class="kicker">03</span><h2>Project focus</h2><ul class="case-list"><li><strong>Employee lifecycle surveys</strong><p>Tenure-based checkpoints include one, three, and six months, one year, two years, and recurring annual surveys.</p></li><li><strong>Engagement and satisfaction surveys</strong><p>Form-based feedback supports HR listening across the employee experience, alongside recurring annual surveys.</p></li><li><strong>Scheduled survey delivery</strong><p>The employee-survey experience described in my CV includes a configurable scheduler with email and WhatsApp distribution, including lifecycle and exit-related feedback.</p></li></ul></section>
+<section id="features" class="case-section"><span class="kicker">03</span><h2>Project focus</h2><ul class="case-list"><li><strong>Employee lifecycle surveys</strong><p>Tenure-based checkpoints include one, three, and six months, one year, two years, and recurring annual surveys.</p></li><li><strong>Engagement and satisfaction surveys</strong><p>Form-based feedback supports HR listening across the employee experience, alongside recurring annual surveys.</p></li><li><strong>Scheduled survey delivery</strong><p>The employee-survey experience described in my CV includes a configurable scheduler with email and WhatsApp distribution, including lifecycle and exit-related feedback.</p></li></ul>
+        <figure class="yoppa-demo" lang="id">
+          <div class="yoppa-phone" role="group" aria-label="Simulasi chat YOPPA">
+            <div class="yoppa-chat-header">
+              <span class="yoppa-avatar" aria-hidden="true">Y</span>
+              <div><strong>YOPPA</strong><small>Check-in bulan pertama</small></div>
+            </div>
+            <ol class="yoppa-messages" aria-label="Percakapan" aria-live="polite">
+              <li class="yoppa-message">Halo, Rani! Sudah sebulan sejak kamu bergabung. Boleh cerita sedikit tentang pengalamanmu sejauh ini?</li>
+              <li class="yoppa-message is-reply">Boleh! Tim banyak membantu aku mengenal pekerjaan baru.</li>
+              <li class="yoppa-message" id="yoppa-question">Seberapa puas kamu dengan dukungan tim selama bulan pertamamu?</li>
+              <li class="yoppa-message is-reply" id="yoppa-answer" hidden></li>
+            </ol>
+            <div class="yoppa-options">
+              <p>Pilih jawaban</p>
+              <div role="group" aria-labelledby="yoppa-question">
+                <button type="button" aria-pressed="false">Sangat puas</button>
+                <button type="button" aria-pressed="false">Puas</button>
+                <button type="button" aria-pressed="false">Netral</button>
+                <button type="button" aria-pressed="false">Kurang puas</button>
+                <button type="button" aria-pressed="false">Tidak puas</button>
+              </div>
+            </div>
+          </div>
+          <figcaption>Simulasi interaktif dengan percakapan fiktif.</figcaption>
+        </figure>
+</section>
 <section id="workflow" class="case-section"><span class="kicker">04</span><h2>How the workflow connects</h2><figure class="system-flow"><figcaption><strong>YOPPA: the business workflow</strong><span>A functional view of the contribution at PT Amerta Indah Otsuka.</span></figcaption><div class="system-flow-scroll" tabindex="0" role="region" aria-label="YOPPA workflow; scroll horizontally on smaller screens"><svg class="system-flow-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-labelledby="yoppa-flow-title yoppa-flow-desc"><title id="yoppa-flow-title">YOPPA business flow</title><desc id="yoppa-flow-desc">Define the listening purpose → Select the checkpoint → Prepare the form → Reach employees → Submit feedback → Understand the experience</desc><defs><marker id="yoppa-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs><g class="flow-lanes"><rect x="12" y="16" width="876" height="428" rx="16"/></g><g class="flow-edges" marker-end="url(#yoppa-flow-arrow)"><path d="M274 110 L330 110"/><path d="M570 110 L626 110"/><path d="M746 155 L746 290"/><path d="M626 335 L570 335"/><path d="M330 335 L274 335"/></g><g class="flow-card" transform="translate(34 65)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">HR</text><text class="flow-name" x="16" y="49">Define the listening purpose</text><text class="flow-detail" x="16" y="72">Lifecycle, engagement, satisfaction</text></g><g class="flow-card" transform="translate(330 65)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">TIMING</text><text class="flow-name" x="16" y="49">Select the checkpoint</text><text class="flow-detail" x="16" y="72">Tenure milestone or annual cycle</text></g><g class="flow-card" transform="translate(626 65)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">SURVEY</text><text class="flow-name" x="16" y="49">Prepare the form</text><text class="flow-detail" x="16" y="72">Ask questions for that context</text></g><g class="flow-card" transform="translate(626 290)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">DISTRIBUTION</text><text class="flow-name" x="16" y="49">Reach employees</text><text class="flow-detail" x="16" y="72">Scheduled survey communication</text></g><g class="flow-card" transform="translate(330 290)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">EMPLOYEE</text><text class="flow-name" x="16" y="49">Submit feedback</text><text class="flow-detail" x="16" y="72">Respond at the relevant moment</text></g><g class="flow-card flow-result" transform="translate(34 290)"><rect width="240" height="90" rx="12"/><text class="flow-label" x="16" y="24">HR REVIEW</text><text class="flow-name" x="16" y="49">Understand the experience</text><text class="flow-detail" x="16" y="72">Use the survey context</text></g></svg></div><p class="system-flow-note">The diagram explains business responsibilities and information flow, rather than the former company’s internal deployment.</p></figure></section>
 <section id="contribution" class="case-section"><span class="kicker">05</span><h2>My contribution</h2><p>I created the survey application and its configurable delivery workflow, supporting HR collection of engagement, satisfaction, and lifecycle feedback. The work connects the questionnaire with the timing and communication needed to reach employees.</p></section>
 <section id="technology" class="case-section"><span class="kicker">06</span><h2>Functional architecture</h2><p>The functional flow connects survey forms, checkpoint or recurring timing, employee communication, and response collection. “Employee listening” describes the overall purpose; “employee lifecycle surveys” describes the milestone-based part. Annual engagement surveys complement those checkpoints.</p></section>
@@ -80,5 +123,19 @@
     </div>
   </footer>
   <script src="../js/main.js"></script>
+  <script>
+    const yoppaOptions = document.querySelectorAll('.yoppa-options button');
+    const yoppaAnswer = document.querySelector('#yoppa-answer');
+
+    yoppaOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        yoppaOptions.forEach(button => {
+          button.setAttribute('aria-pressed', String(button === option));
+        });
+        yoppaAnswer.hidden = false;
+        yoppaAnswer.textContent = option.textContent;
+      });
+    });
+  </script>
 </body>
 </html>

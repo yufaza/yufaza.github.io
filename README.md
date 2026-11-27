@@ -27,7 +27,7 @@ My portfolio highlights both business applications and the platforms behind them
 - **Enterprise Automation Control Center:** a management application at PT ABC Kogen Dairy for ETL pipelines, browser automation, database/API synchronization, and Excel ingestion.
 - **Enterprise Data Platform:** pipelines that consolidate application, SAP, and operational data for analytics.
 - **Enterprise AI Assistant & MCP Gateway:** centralized chat in App Center that connects Metabase, Data Storage MCP, and application-specific MCP services for seamless workflows within each employee’s existing permissions. KIN Chatbot is the customized Dify helpdesk and information workflow in App Center, coordinating employee context, credentials, memory, and API/MCP calls.
-- **Procure-to-Pay, E-Canteen, and Kinspire:** applications supporting procurement, employee services, and continuous improvement.
+- **Procure-to-Pay and Kinspire:** applications supporting procurement and continuous improvement.
 - **Otsuka GO and Free TBC at Workplaces:** team contributions at PT Amerta Indah Otsuka to employee engagement and workplace health support, including medication scheduling and meal-nutrition calculation for the latter.
 
 - **Additional Otsuka applications:** Complaint Management System (QA/CS/QMS), Host-to-Host Payment & SAP Integration, AR Confirmation (WhatsApp and email), Employee Advance & Claim, and YOPPA employee listening and lifecycle surveys.

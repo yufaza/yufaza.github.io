@@ -53,6 +53,23 @@
     revealEls.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  /* ---------- Profile phone tilt ---------- */
+  var phone = document.querySelector('.hero-phone');
+  if (phone) {
+    phone.addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'touch') return;
+      var bounds = phone.getBoundingClientRect();
+      var horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+      var vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+      phone.style.setProperty('--phone-tilt-x', (-vertical * 12) + 'deg');
+      phone.style.setProperty('--phone-tilt-y', (horizontal * 16) + 'deg');
+    });
+    phone.addEventListener('pointerleave', function () {
+      phone.style.removeProperty('--phone-tilt-x');
+      phone.style.removeProperty('--phone-tilt-y');
+    });
+  }
+
   /* ---------- Active nav link on scroll ---------- */
   var sections = document.querySelectorAll('main section[id]');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
