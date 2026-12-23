@@ -10,7 +10,7 @@ I enjoy turning complex business workflows into practical, maintainable systems.
 
 ## What I work on
 
-- **Enterprise applications:** web-based tools for procurement, finance, HR, and operations using TypeScript, Angular, and Node.js.
+- **Enterprise applications:** web-based tools for procurement, finance, HR, and operations using TypeScript, Angular, NestJS, and Node.js.
 - **Shared platforms:** centralized authentication, SAP integration, reusable APIs, service SDKs, and notifications.
 - **Data engineering:** Apache Airflow pipelines and PostgreSQL / BigQuery warehouses that bring operational data together for reporting.
 - **Automation and AI:** browser automation and enterprise AI integration using Playwright, Puppeteer, Dify, MCP, and DBHub.
